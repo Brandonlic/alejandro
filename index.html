@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="es" class="js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alejandro González — Realizador Audiovisual, Postproductor & Fotógrafo</title>
+  <meta name="description" content="Portafolio de Alejandro González. Realizador audiovisual, postproductor y fotógrafo. Hago arte para congelar lo efímero y convertirlo en algo eterno." />
+  <meta property="og:title" content="Alejandro González — Audiovisual & Fotografía" />
+  <meta property="og:description" content="Realizador audiovisual, postproductor y fotógrafo. Video como estrategia comercial." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23211d16'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' text-anchor='middle' fill='%23e8b964'%3EAG%3C/text%3E%3C/svg%3E" />
+
+  <!-- ======= Tipografía (Fontshare · fuera de la lista de clichés AI) ======= -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+
+  <!-- ======= Tailwind (Play CDN) ======= -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Mapeamos los colores de marca (definidos en :root como OKLCH) a utilidades de Tailwind.
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: 'var(--bg)', 'bg-deep': 'var(--bg-deep)',
+            surface: 'var(--surface)', 'surface-2': 'var(--surface-2)',
+            border: 'var(--border)', ink: 'var(--ink)',
+            muted: 'var(--muted)', faint: 'var(--faint)',
+            gold: 'var(--gold)', 'gold-soft': 'var(--gold-soft)', teal: 'var(--teal)',
+          },
+          fontFamily: {
+            display: ['"Clash Display"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            sans: ['"Satoshi"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- ===================== ESTILOS ===================== -->
+  <style>
+    /* ----- Paleta (OKLCH) · galería oscura + una sola luz dorada ----- */
+    :root {
+      --bg:        oklch(0.14 0.006 70);
+      --bg-deep:   oklch(0.10 0.006 70);
+      --surface:   oklch(0.18 0.008 70);
+      --surface-2: oklch(0.225 0.009 70);
+      --border:    oklch(0.30 0.010 70);
+      --ink:       oklch(0.96 0.005 80);
+      --muted:     oklch(0.74 0.012 80);
+      --faint:     oklch(0.58 0.012 80);
+      --gold:      oklch(0.83 0.145 80);
+      --gold-soft: oklch(0.88 0.115 82);
+      --teal:      oklch(0.72 0.090 200);
+
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-io:  cubic-bezier(0.77, 0, 0.175, 1);
+
+      /* escala z-index semántica */
+      --z-sticky: 100;
+      --z-backdrop: 200;
+      --z-modal: 210;
+      --z-toolbar: 300;
+      --z-toast: 400;
+      --z-dialog: 500;
+    }
+
+    * { -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Satoshi', system-ui, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    /* Grano sutil + viñeta: textura de "sala de proyección", no compite con la obra */
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1;
+      background:
+        radial-gradient(120% 90% at 50% -10%, transparent 55%, oklch(0.06 0.01 70 / 0.55) 100%);
+      mix-blend-mode: multiply;
+    }
+
+    ::selection { background: var(--gold); color: var(--bg); }
+
+    h1, h2, h3, h4, .font-display { font-family: 'Clash Display', sans-serif; letter-spacing: -0.02em; }
+
+    .display {
+      font-family: 'Clash Display', sans-serif;
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      word-spacing: 0.06em;
+      text-wrap: balance;
+    }
+
+    /* eyebrow/kicker: usado UNA vez como sistema de marca, no en cada sección */
+    .section-tag {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em;
+      color: var(--gold); display: inline-flex; align-items: center; gap: 0.6rem;
+    }
+    .section-tag::before { content: ""; width: 1.6rem; height: 1px; background: var(--gold); opacity: 0.6; }
+
+    .lede { color: var(--muted); max-width: 62ch; }
+
+    /* ----- Botones ----- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+      font-weight: 600; font-size: 0.95rem; border-radius: 999px;
+      padding: 0.85rem 1.5rem; cursor: pointer; border: 1px solid transparent;
+      transition: transform 150ms var(--ease-out), background-color 200ms ease, border-color 200ms ease, color 200ms ease, box-shadow 250ms var(--ease-out);
+      will-change: transform; user-select: none; min-height: 44px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    .btn-gold { background: var(--gold); color: var(--bg-deep); box-shadow: 0 0 0 0 oklch(0.83 0.145 80 / 0.5); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--border); }
+    .btn-solid { background: var(--surface-2); color: var(--ink); border-color: var(--border); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-gold:hover { background: var(--gold-soft); box-shadow: 0 14px 40px -12px oklch(0.83 0.145 80 / 0.55); }
+      .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+      .btn-solid:hover { background: var(--surface); border-color: var(--faint); }
+    }
+
+    /* ----- Chips de filtro ----- */
+    .chip {
+      font-weight: 500; font-size: 0.92rem; border-radius: 999px;
+      padding: 0.55rem 1.15rem; cursor: pointer; color: var(--muted);
+      background: transparent; border: 1px solid var(--border); min-height: 40px;
+      transition: transform 150ms var(--ease-out), color 200ms ease, background-color 200ms ease, border-color 200ms ease;
+    }
+    .chip:active { transform: scale(0.96); }
+    .chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    @media (hover: hover) and (pointer: fine) { .chip:hover { color: var(--ink); border-color: var(--faint); } }
+    .chip[aria-pressed="true"] { background: var(--gold); color: var(--bg-deep); border-color: var(--gold); font-weight: 600; }
+
+    /* ----- Tarjeta de proyecto ----- */
+    .work {
+      position: relative; border-radius: 16px; overflow: hidden; cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border); aspect-ratio: 4 / 5;
+      transition: transform 350ms var(--ease-out), border-color 300ms ease;
+      will-change: transform;
+    }
+    .work img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 600ms var(--ease-out), filter 400ms ease; filter: saturate(0.92) brightness(0.92); }
+    .work .work-overlay {
+      position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 1.15rem; gap: 0.3rem;
+      background: linear-gradient(to top, oklch(0.08 0.01 70 / 0.92) 0%, oklch(0.08 0.01 70 / 0.25) 45%, transparent 75%);
+    }
+    .work .cat { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; color: var(--gold); text-transform: uppercase; }
+    .work .ttl { font-family: 'Clash Display', sans-serif; font-weight: 600; font-size: 1.15rem; line-height: 1.1; }
+    .work .view-hint {
+      position: absolute; top: 1rem; right: 1rem; width: 38px; height: 38px; border-radius: 999px;
+      background: oklch(0.14 0.006 70 / 0.7); backdrop-filter: blur(6px); display: grid; place-items: center;
+      color: var(--ink); opacity: 0; transform: scale(0.8) translateY(-4px); transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .work:hover { transform: translateY(-6px); border-color: oklch(0.83 0.145 80 / 0.4); }
+      .work:hover img { transform: scale(1.06); filter: saturate(1.05) brightness(1); }
+      .work:hover .view-hint { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .work:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    /* filtrado: salida + entrada con stagger */
+    .work.is-hiding { opacity: 0; transform: scale(0.96); transition: opacity 200ms ease, transform 200ms var(--ease-out); }
+    .work.is-gone { display: none; }
+
+    /* ----- Tarjeta de tarifa ----- */
+    .pkg {
+      position: relative; border-radius: 20px; padding: 1.9rem 1.6rem;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 1.25rem;
+      transition: transform 300ms var(--ease-out), border-color 300ms ease, box-shadow 350ms var(--ease-out), background-color 300ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) { .pkg:hover { transform: translateY(-4px); border-color: var(--faint); } }
+    .pkg.is-selected {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, oklch(0.83 0.145 80 / 0.07), transparent 60%), var(--surface);
+      box-shadow: 0 0 0 1px var(--gold), 0 24px 60px -28px oklch(0.83 0.145 80 / 0.6);
+    }
+    .pkg .price { font-family: 'Clash Display', sans-serif; font-weight: 700; font-size: clamp(2rem, 5vw, 2.6rem); letter-spacing: -0.03em; line-height: 1; }
+    .pkg .feat { display: flex; gap: 0.7rem; align-items: flex-start; color: var(--muted); font-size: 0.95rem; }
+    .pkg .feat svg { flex: none; margin-top: 0.2rem; color: var(--gold); }
+    .pkg .ribbon {
+      position: absolute; top: -0.8rem; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: var(--bg-deep); font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.04em; padding: 0.3rem 0.9rem; border-radius: 999px; text-transform: uppercase;
+    }
+
+    /* ----- Resumen de contratación ----- */
+    .summary-card { border-radius: 22px; background: var(--surface); border: 1px solid var(--border); }
+
+    /* ----- Reveal on scroll (realza contenido ya presente) ----- */
+    .js .reveal { opacity: 0; transform: translateY(20px); }
+    .js .reveal.is-in { opacity: 1; transform: none; transition: opacity 750ms var(--ease-out), transform 750ms var(--ease-out); }
+    .js .reveal.d1 { transition-delay: 70ms; }
+    .js .reveal.d2 { transition-delay: 140ms; }
+    .js .reveal.d3 { transition-delay: 210ms; }
+
+    /* ----- Toast (alerta WhatsApp) ----- */
+    #toast {
+      position: fixed; left: 50%; bottom: 2rem; z-index: var(--z-toast);
+      transform: translate(-50%, 150%); opacity: 0;
+      display: flex; align-items: center; gap: 0.8rem; max-width: min(92vw, 420px);
+      background: var(--surface-2); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 14px; padding: 0.9rem 1.1rem; box-shadow: 0 24px 60px -20px oklch(0.05 0 0 / 0.7);
+      transition: transform 420ms var(--ease-out), opacity 300ms ease;
+    }
+    #toast.show { transform: translate(-50%, 0); opacity: 1; }
+    #toast .ico { flex: none; width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; background: oklch(0.83 0.145 80 / 0.16); color: var(--gold); }
+
+    /* ----- Modal ----- */
+    #modal { border: none; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; }
+    #modal::backdrop { background: oklch(0.05 0.005 70 / 0.78); backdrop-filter: blur(8px); opacity: 0; transition: opacity 280ms ease; }
+    #modal[open]::backdrop { opacity: 1; }
+    .modal-shell {
+      width: min(960px, 94vw); max-height: 92vh; overflow: hidden;
+      background: var(--bg-deep); border: 1px solid var(--border); border-radius: 22px;
+      display: flex; flex-direction: column;
+      transform: scale(0.96); opacity: 0; transform-origin: center;
+      transition: transform 280ms var(--ease-out), opacity 240ms ease;
+    }
+    #modal[open] .modal-shell { transform: scale(1); opacity: 1; }
+    .modal-scroll { overflow-y: auto; overscroll-behavior: contain; }
+    .modal-hero { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: var(--surface); }
+    .modal-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0.6rem; }
+    .modal-thumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; cursor: pointer; border: 1px solid var(--border); transition: border-color 200ms ease, transform 200ms var(--ease-out); }
+    .modal-thumbs img:hover { border-color: var(--gold); }
+    .modal-thumbs img.active { border-color: var(--gold); }
+
+    /* ----- Dialogo de contraseña ----- */
+    #pwdDialog { border: none; padding: 0; background: transparent; }
+    #pwdDialog::backdrop { background: oklch(0.05 0 0 / 0.8); backdrop-filter: blur(6px); }
+    .pwd-shell { width: min(380px, 92vw); background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.6rem; }
+    .field { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 1rem; color: var(--ink); font-size: 1rem; }
+    .field:focus { outline: none; border-color: var(--gold); }
+    .shake { animation: shake 380ms var(--ease-out); }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(7px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(3px)} }
+
+    /* ----- Modo Editor ----- */
+    [data-edit] { transition: box-shadow 200ms ease, background-color 200ms ease; border-radius: 4px; }
+    .editor-active [data-edit] { box-shadow: 0 0 0 1px oklch(0.72 0.09 200 / 0.5); cursor: text; }
+    .editor-active [data-edit]:hover { box-shadow: 0 0 0 1px var(--teal); background: oklch(0.72 0.09 200 / 0.06); }
+    .editor-active [data-edit]:focus { outline: 2px solid var(--teal); outline-offset: 2px; box-shadow: none; }
+
+    .editor-active [data-img] { position: relative; }
+    .editor-active [data-img]::after {
+      content: "Cambiar imagen"; position: absolute; inset: 0; display: grid; place-items: center;
+      background: oklch(0.72 0.09 200 / 0.28); color: #fff; font-weight: 600; font-size: 0.85rem;
+      opacity: 0; transition: opacity 200ms ease; cursor: pointer; pointer-events: none; z-index: 5;
+    }
+    .editor-active [data-img]:hover::after { opacity: 1; }
+
+    .editor-only { display: none !important; }
+    .editor-active .editor-only { display: inline-flex !important; }
+
+    #editorBar {
+      position: fixed; left: 50%; bottom: 1.25rem; transform: translate(-50%, 160%);
+      z-index: var(--z-toolbar); display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+      justify-content: center; background: var(--surface-2); border: 1px solid var(--teal);
+      border-radius: 999px; padding: 0.55rem 0.7rem; box-shadow: 0 24px 60px -22px oklch(0.05 0 0 / 0.8);
+      max-width: 94vw; transition: transform 420ms var(--ease-out);
+    }
+    .editor-active #editorBar { transform: translate(-50%, 0); }
+    #editorBar .tag { color: var(--teal); font-weight: 700; font-size: 0.85rem; padding: 0 0.6rem; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .ebtn { font-size: 0.85rem; font-weight: 600; border-radius: 999px; padding: 0.55rem 0.95rem; border: 1px solid var(--border); background: var(--bg); color: var(--ink); cursor: pointer; min-height: 40px; transition: transform 140ms var(--ease-out), background 200ms ease, border-color 200ms ease; }
+    .ebtn:active { transform: scale(0.96); }
+    .ebtn:hover { border-color: var(--faint); }
+    .ebtn.primary { background: var(--gold); color: var(--bg-deep); border-color: var(--gold); }
+    .ebtn.danger { color: oklch(0.72 0.16 25); border-color: oklch(0.72 0.16 25 / 0.4); }
+
+    .mono-num { font-variant-numeric: tabular-nums; }
+    .hairline { height: 1px; background: var(--border); border: 0; }
+
+    /* scrollbar discreta */
+    .modal-scroll::-webkit-scrollbar { width: 8px; }
+    .modal-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .js .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+
+  <!-- ===================== CONTENIDO EDITABLE (se reescribe al "Exportar Código") ===================== -->
+  <script id="site-data" type="application/json">
+  {
+    "profile": {
+      "name": "Alejandro González",
+      "role": "Realizador Audiovisual · Postproductor · Fotógrafo",
+      "location": "Valledupar, Colombia",
+      "tagline": "Hago arte para congelar lo efímero y convertirlo en algo eterno.",
+      "photo": "",
+      "intro": "Mi nombre es Alejandro González, tengo 21 años, vivo en Valledupar y soy altamente creativo. Hago arte para congelar lo efímero y convertirlo en algo eterno. Soy alguien que decidió apostar por su verdadera pasión: ver el mundo como algo único y lleno de historias que merecen ser contadas. No busco simplemente documentar hechos, sino dejar una huella y conectar emocionalmente con quien está detrás de la pantalla.",
+      "careerTitle": "Mi Carrera",
+      "career": "Realizador Audiovisual, Postproductor y Fotógrafo. Entiendo el video como una estrategia comercial, no solo como arte. Mi base en diseño gráfico y Community Management me permite crear narrativas visuales optimizadas para la interacción de las audiencias digitales. He gestionado producciones de alta exigencia técnica (desde la captura hasta el color grading y audio) para marcas globales como Hi-Treek y Mechanic, consolidando mi flujo de trabajo en empresas nacionales como LionTech y equipos como Los Leones del Caracas y Brion. Mi diferencial es la psicología de la imagen: más allá de dominar la Suite Adobe, me enfoco en capturar la atención en segundos. Transformo ideas en piezas que conectan emocionalmente, asegurando que el mensaje de la marca no solo se vea, sino que venda.",
+      "compTitle": "Competencias Clave y Valor Diferencial",
+      "competencies": [
+        "Dominio técnico integral unificando dirección en set (cámara, iluminación, audio) y postproducción para entregar productos de excelencia.",
+        "Visión estratégica 360 aplicando mi experiencia en Diseño para crear narrativas visuales optimizadas que maximizan la retención digital.",
+        "Especialista en comunicación visual e identidad corporativa, con sólida experiencia en la conceptualización de marcas desde cero, desarrollo de logotipos y aplicación de sistemas visuales en mockups y gigantografías.",
+        "Liderazgo efectivo dirigiendo y formando equipos técnicos, asegurando consistencia y calidad alineada a los objetivos de la marca.",
+        "Formación híbrida con más de 3 años de experiencia autodidacta potenciados por constante actualización."
+      ],
+      "stats": [
+        { "num": "3+", "label": "Años de experiencia" },
+        { "num": "360°", "label": "Captura a postproducción" },
+        { "num": "10+", "label": "Marcas y equipos" }
+      ]
+    },
+    "projects": [
+      {
+        "id": "p1",
+        "title": "Identidad de marca · Hi-Treek",
+        "category": "Diseño",
+        "cover": "https://picsum.photos/seed/ag-design-1/1000/1250",
+        "description": "Conceptualización de marca desde cero: desarrollo de logotipo, sistema visual y aplicación en mockups y gigantografías. Una identidad pensada para escalar de lo digital a la calle sin perder fuerza.",
+        "images": ["https://picsum.photos/seed/ag-design-1/1600/900", "https://picsum.photos/seed/ag-design-1b/1600/900", "https://picsum.photos/seed/ag-design-1c/1600/900"]
+      },
+      {
+        "id": "p2",
+        "title": "Sistema visual · Mechanic",
+        "category": "Diseño",
+        "cover": "https://picsum.photos/seed/ag-design-2/1000/1250",
+        "description": "Diseño de sistema visual e identidad corporativa: paleta, tipografía y plantillas aplicables a piezas físicas y digitales.",
+        "images": ["https://picsum.photos/seed/ag-design-2/1600/900", "https://picsum.photos/seed/ag-design-2b/1600/900"]
+      },
+      {
+        "id": "p3",
+        "title": "Logotipo & gigantografía",
+        "category": "Diseño",
+        "cover": "https://picsum.photos/seed/ag-design-3/1000/1250",
+        "description": "Desarrollo de logotipo y aplicación en gran formato. Del concepto al montaje final.",
+        "images": ["https://picsum.photos/seed/ag-design-3/1600/900", "https://picsum.photos/seed/ag-design-3b/1600/900"]
+      },
+      {
+        "id": "p4",
+        "title": "Comercial de marca · LionTech",
+        "category": "Producción",
+        "cover": "https://picsum.photos/seed/ag-prod-1/1000/1250",
+        "description": "Producción audiovisual de alta exigencia técnica: dirección en set (cámara, iluminación, audio), edición, color grading y diseño sonoro. El video entendido como estrategia comercial.",
+        "images": ["https://picsum.photos/seed/ag-prod-1/1600/900", "https://picsum.photos/seed/ag-prod-1b/1600/900", "https://picsum.photos/seed/ag-prod-1c/1600/900"]
+      },
+      {
+        "id": "p5",
+        "title": "Cobertura deportiva · Los Leones del Caracas",
+        "category": "Producción",
+        "cover": "https://picsum.photos/seed/ag-prod-2/1000/1250",
+        "description": "Realización y postproducción para equipo deportivo: captura multicámara, montaje ágil y entrega de cortes para distintas plataformas.",
+        "images": ["https://picsum.photos/seed/ag-prod-2/1600/900", "https://picsum.photos/seed/ag-prod-2b/1600/900"]
+      },
+      {
+        "id": "p6",
+        "title": "Color grading · Brion",
+        "category": "Producción",
+        "cover": "https://picsum.photos/seed/ag-prod-3/1000/1250",
+        "description": "Postproducción y color grading: definir la atmósfera del proyecto y darle una firma visual coherente con la marca.",
+        "images": ["https://picsum.photos/seed/ag-prod-3/1600/900", "https://picsum.photos/seed/ag-prod-3b/1600/900"]
+      },
+      {
+        "id": "p7",
+        "title": "Reels & contenido · Campaña digital",
+        "category": "Social Media",
+        "cover": "https://picsum.photos/seed/ag-social-1/1000/1250",
+        "description": "Narrativas visuales optimizadas para la interacción: reels, formatos verticales y piezas diseñadas para capturar la atención en los primeros segundos.",
+        "images": ["https://picsum.photos/seed/ag-social-1/1600/900", "https://picsum.photos/seed/ag-social-1b/1600/900"]
+      },
+      {
+        "id": "p8",
+        "title": "Parrilla de contenido mensual",
+        "category": "Social Media",
+        "cover": "https://picsum.photos/seed/ag-social-2/1000/1250",
+        "description": "Calendario de contenido, piezas gráficas y copywriting alineados a la identidad de la marca, pensados para maximizar la retención digital.",
+        "images": ["https://picsum.photos/seed/ag-social-2/1600/900", "https://picsum.photos/seed/ag-social-2b/1600/900"]
+      },
+      {
+        "id": "p9",
+        "title": "Fotografía de producto",
+        "category": "Social Media",
+        "cover": "https://picsum.photos/seed/ag-social-3/1000/1250",
+        "description": "Sesión fotográfica orientada a redes: dirección de luz y composición para que el producto venda, no solo se vea.",
+        "images": ["https://picsum.photos/seed/ag-social-3/1600/900", "https://picsum.photos/seed/ag-social-3b/1600/900"]
+      }
+    ],
+    "packages": [
+      {
+        "id": "foto",
+        "name": "Sesión Fotográfica",
+        "price": "$350.000",
+        "period": "por sesión",
+        "summary": "Para capturar tu marca, producto o perfil con dirección profesional de luz y composición.",
+        "featured": false,
+        "features": [
+          "Sesión de hasta 2 horas",
+          "1 locación",
+          "20 fotografías editadas en alta resolución",
+          "Galería privada en línea",
+          "Entrega en 5 días hábiles"
+        ]
+      },
+      {
+        "id": "audiovisual",
+        "name": "Producción Audiovisual",
+        "price": "$1.200.000",
+        "period": "por proyecto",
+        "summary": "Del concepto a la entrega: el video como estrategia comercial, no solo como arte.",
+        "featured": true,
+        "features": [
+          "Preproducción y guion",
+          "Rodaje con equipo profesional (cámara, luz, audio)",
+          "Edición + color grading",
+          "Diseño sonoro y musicalización",
+          "Video final en 4K + cortes para redes"
+        ]
+      },
+      {
+        "id": "social",
+        "name": "Pack Social Media",
+        "price": "$1.800.000",
+        "period": "por mes",
+        "summary": "Contenido constante y estratégico para mantener tu marca viva en redes.",
+        "featured": false,
+        "features": [
+          "12 piezas gráficas al mes",
+          "4 reels editados",
+          "Calendario de contenido + copywriting",
+          "Aplicación de identidad visual",
+          "Reporte mensual de métricas"
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a href="#trabajos" class="sr-only focus:not-sr-only focus:absolute focus:z-[999] focus:top-3 focus:left-3 focus:bg-gold focus:text-bg-deep focus:px-4 focus:py-2 focus:rounded-full">Saltar a los trabajos</a>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="sticky top-0 w-full" style="z-index: var(--z-sticky);">
+    <nav id="nav" class="relative transition-colors duration-300">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between">
+        <a href="#inicio" class="flex items-center gap-2.5 group">
+          <span class="grid place-items-center w-9 h-9 rounded-lg bg-surface-2 border border-border text-gold font-display font-bold text-sm">AG</span>
+          <span class="font-display font-semibold tracking-tight hidden sm:block">Alejandro González</span>
+        </a>
+        <div class="flex items-center gap-1 sm:gap-2">
+          <a href="#trabajos" class="hidden md:inline-flex px-3 py-2 text-sm text-muted hover:text-ink transition-colors">Trabajos</a>
+          <a href="#sobre-mi" class="hidden md:inline-flex px-3 py-2 text-sm text-muted hover:text-ink transition-colors">Sobre mí</a>
+          <a href="#tarifas" class="hidden md:inline-flex px-3 py-2 text-sm text-muted hover:text-ink transition-colors">Tarifas</a>
+          <a href="#contratar" class="btn btn-gold !py-2.5 !px-4 text-sm">Contratar</a>
+        </div>
+      </div>
+      <hr class="hairline opacity-60" />
+    </nav>
+  </header>
+
+  <main class="relative" style="z-index: 2;">
+    <!-- ===================== HERO / PRESENTACIÓN ===================== -->
+    <section id="inicio" class="mx-auto max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20 pb-10">
+      <div class="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-14 items-center">
+        <!-- Texto -->
+        <div>
+          <p class="section-tag reveal">Portafolio 2025</p>
+          <h1 class="display reveal d1 mt-5" style="font-size: clamp(2.6rem, 7vw, 5.2rem);">
+            Congelo lo efímero<br>y lo vuelvo <span class="text-gold">eterno</span>.
+          </h1>
+          <p class="lede reveal d2 mt-6 text-lg" data-edit="profile.tagline">Hago arte para congelar lo efímero y convertirlo en algo eterno.</p>
+          <p class="reveal d2 mt-2 text-faint text-sm" data-edit="profile.role">Realizador Audiovisual · Postproductor · Fotógrafo</p>
+
+          <div class="reveal d3 mt-8 flex flex-wrap items-center gap-3">
+            <a href="#trabajos" class="btn btn-gold">Ver mis trabajos
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#tarifas" class="btn btn-ghost">Ver tarifas</a>
+          </div>
+
+          <!-- Stats -->
+          <div id="statsRow" class="reveal d3 mt-10 grid grid-cols-3 gap-4 max-w-md"></div>
+        </div>
+
+        <!-- Foto de perfil (apartado destacado) -->
+        <div class="reveal d1">
+          <figure class="relative">
+            <div class="absolute -inset-3 rounded-[28px] bg-gradient-to-br from-gold/20 to-transparent blur-2xl opacity-60" aria-hidden="true"></div>
+            <div data-img="profile.photo" class="relative rounded-[24px] overflow-hidden border border-border bg-surface aspect-[4/5]">
+              <img id="profilePhoto" alt="Retrato de Alejandro González" class="w-full h-full object-cover" />
+              <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-bg-deep/90 to-transparent">
+                <p class="font-display font-semibold text-lg" data-edit="profile.name">Alejandro González</p>
+                <p class="text-sm text-muted flex items-center gap-1.5">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+                  <span data-edit="profile.location">Valledupar, Colombia</span>
+                </p>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE MÍ ===================== -->
+    <section id="sobre-mi" class="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-24">
+      <div class="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16">
+        <div class="reveal">
+          <p class="section-tag">Sobre mí</p>
+          <h2 class="display mt-4" style="font-size: clamp(1.9rem, 4vw, 3rem);">Quién está<br>detrás de la cámara</h2>
+        </div>
+        <div class="reveal d1 space-y-7">
+          <p class="text-lg leading-relaxed text-muted" data-edit="profile.intro"></p>
+
+          <div>
+            <h3 class="font-display text-xl text-ink mb-2" data-edit="profile.careerTitle">Mi Carrera</h3>
+            <p class="leading-relaxed text-muted" data-edit="profile.career"></p>
+          </div>
+
+          <div>
+            <h3 class="font-display text-xl text-ink mb-4" data-edit="profile.compTitle">Competencias Clave y Valor Diferencial</h3>
+            <ul id="compList" class="space-y-3"></ul>
+            <button class="ebtn editor-only mt-4" data-action="add-comp">+ Añadir competencia</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GALERÍA DE TRABAJOS ===================== -->
+    <section id="trabajos" class="bg-bg-deep border-y border-border">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-24">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 reveal">
+          <div>
+            <p class="section-tag">Galería</p>
+            <h2 class="display mt-4" style="font-size: clamp(2rem, 4.5vw, 3.4rem);">Trabajos seleccionados</h2>
+          </div>
+          <p class="lede text-sm md:text-right md:max-w-xs">Cada pieza es clicable: ábrela para ver la descripción y el resultado final.</p>
+        </div>
+
+        <!-- Filtros -->
+        <div id="filters" class="reveal d1 mt-9 flex flex-wrap gap-2.5">
+          <button class="chip" data-filter="all" aria-pressed="true">Ver todo</button>
+          <button class="chip" data-filter="Diseño" aria-pressed="false">Diseño</button>
+          <button class="chip" data-filter="Producción" aria-pressed="false">Producción</button>
+          <button class="chip" data-filter="Social Media" aria-pressed="false">Social Media</button>
+          <button class="ebtn editor-only ml-auto" data-action="add-project">+ Añadir proyecto</button>
+        </div>
+
+        <!-- Grid -->
+        <div id="gallery" class="mt-8 grid gap-5" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));"></div>
+        <p id="galleryEmpty" class="hidden text-center text-faint py-16">No hay proyectos en esta categoría todavía.</p>
+      </div>
+    </section>
+
+    <!-- ===================== TARIFAS ===================== -->
+    <section id="tarifas" class="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-24">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <p class="section-tag justify-center">Tarifas</p>
+        <h2 class="display mt-4" style="font-size: clamp(2rem, 4.5vw, 3.4rem);">Elige tu paquete</h2>
+        <p class="lede mx-auto mt-4">Selecciona un plan y se preparará tu resumen de contratación. Sin compromisos: la conversación empieza por WhatsApp.</p>
+      </div>
+
+      <div id="packages" class="mt-12 grid gap-6 md:grid-cols-3 items-start"></div>
+    </section>
+
+    <!-- ===================== RESUMEN DE CONTRATACIÓN ===================== -->
+    <section id="contratar" class="mx-auto max-w-6xl px-5 sm:px-8 pb-24">
+      <div class="summary-card reveal overflow-hidden">
+        <div class="grid md:grid-cols-[1.2fr_1fr]">
+          <!-- Resumen -->
+          <div class="p-7 sm:p-10">
+            <p class="section-tag">Resumen de contratación</p>
+            <div id="summaryBody" class="mt-6">
+              <!-- estado vacío / lleno se inyecta aquí -->
+            </div>
+          </div>
+          <!-- CTA -->
+          <div class="p-7 sm:p-10 bg-bg-deep border-t md:border-t-0 md:border-l border-border flex flex-col justify-center">
+            <h3 class="font-display text-2xl">¿Listo para crear algo memorable?</h3>
+            <p class="text-muted mt-3 text-sm">Te escribo directo por WhatsApp con los detalles de tu plan. Respondo personalmente.</p>
+            <button id="whatsappBtn" class="btn btn-gold mt-6 w-full justify-center text-base">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.06c-.24.68-1.42 1.32-1.95 1.36-.5.05-1.13.27-3.8-.79-3.2-1.26-5.25-4.5-5.41-4.71-.16-.21-1.3-1.73-1.3-3.3 0-1.57.82-2.34 1.11-2.66.29-.32.64-.4.85-.4.21 0 .43 0 .61.01.2.01.46-.07.72.55.27.64.92 2.21 1 2.37.08.16.13.35.03.56-.1.21-.16.34-.3.53-.16.18-.33.41-.47.55-.16.16-.32.33-.14.64.18.32.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.49 1.54.31.16.49.13.67-.08.18-.21.77-.9.98-1.21.21-.32.41-.26.69-.16.27.1 1.74.82 2.04.97.29.16.49.24.56.37.07.13.07.75-.17 1.43Z"/></svg>
+              Contratar por WhatsApp
+            </button>
+            <p class="text-faint text-xs mt-3 text-center">Selecciona un plan arriba para activar el botón.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="border-t border-border">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-faint">
+      <p>© <span id="year"></span> Alejandro González · Valledupar, Colombia</p>
+      <div class="flex items-center gap-4">
+        <span>Realizador Audiovisual · Postproductor · Fotógrafo</span>
+        <!-- Botón oculto del Modo Editor (también: Ctrl/Cmd + Shift + E) -->
+        <button id="editorTrigger" aria-label="Acceso privado" title="Acceso privado"
+          class="w-6 h-6 grid place-items-center rounded-full text-faint/40 hover:text-gold transition-colors">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== MODAL DE PROYECTO ===================== -->
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="modal-shell">
+      <div class="modal-scroll">
+        <div class="relative">
+          <img id="modalHero" class="modal-hero" alt="" />
+          <button id="modalClose" class="absolute top-3 right-3 w-10 h-10 grid place-items-center rounded-full bg-bg-deep/70 backdrop-blur border border-border text-ink hover:text-gold transition-colors" aria-label="Cerrar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button class="ebtn editor-only absolute top-3 left-3" data-action="modal-add-image">+ Foto</button>
+        </div>
+        <div class="p-6 sm:p-9">
+          <p id="modalCat" class="text-gold text-xs font-semibold uppercase tracking-wider" data-edit-live="category"></p>
+          <h3 id="modalTitle" class="display text-2xl sm:text-3xl mt-2" data-edit-live="title"></h3>
+          <p id="modalDesc" class="text-muted leading-relaxed mt-4 max-w-2xl" data-edit-live="description"></p>
+          <div id="modalThumbs" class="modal-thumbs mt-7"></div>
+          <button class="ebtn danger editor-only mt-8" data-action="delete-project">Eliminar este proyecto</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===================== DIÁLOGO DE CONTRASEÑA ===================== -->
+  <dialog id="pwdDialog" aria-labelledby="pwdTitle">
+    <form id="pwdForm" class="pwd-shell" method="dialog">
+      <div class="flex items-center gap-3 mb-1">
+        <span class="grid place-items-center w-10 h-10 rounded-full bg-surface-2 text-gold border border-border">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg>
+        </span>
+        <div>
+          <h2 id="pwdTitle" class="font-display text-lg leading-tight">Modo Editor</h2>
+          <p class="text-faint text-xs">Acceso privado del autor</p>
+        </div>
+      </div>
+      <input id="pwdInput" type="password" class="field mt-4" placeholder="Contraseña" autocomplete="current-password" />
+      <p id="pwdError" class="text-xs mt-2 h-4" style="color: oklch(0.72 0.16 25);"></p>
+      <div class="flex gap-2 mt-3">
+        <button type="button" id="pwdCancel" class="ebtn flex-1">Cancelar</button>
+        <button type="submit" class="ebtn primary flex-1">Entrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===================== TOAST ===================== -->
+  <div id="toast" role="status" aria-live="polite">
+    <span class="ico">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 9v4m0 4h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg>
+    </span>
+    <p id="toastMsg" class="text-sm"></p>
+  </div>
+
+  <!-- ===================== BARRA DEL MODO EDITOR ===================== -->
+  <div id="editorBar" role="toolbar" aria-label="Modo Editor">
+    <span class="tag">
+      <span class="w-2 h-2 rounded-full bg-teal animate-pulse"></span> Modo Editor
+    </span>
+    <button class="ebtn" data-action="upload-profile">Foto de perfil</button>
+    <button class="ebtn primary" data-action="export">Exportar Código</button>
+    <button class="ebtn" data-action="reset">Restablecer</button>
+    <button class="ebtn" data-action="exit-editor">Salir</button>
+  </div>
+
+  <!-- input oculto para subir imágenes -->
+  <input type="file" id="fileInput" accept="image/*" class="hidden" />
+
+  <noscript>
+    <div style="padding:2rem;text-align:center;color:var(--muted)">Este portafolio necesita JavaScript activado para mostrar la galería y los textos.</div>
+  </noscript>
+
+  <!-- ===================================================================== -->
+  <!-- ===========================  LÓGICA (JS)  ============================ -->
+  <!-- ===================================================================== -->
+  <script>
+  /* ============================================================
+     ⚙️  CONFIGURACIÓN — EDITA ESTO FÁCILMENTE
+     ============================================================ */
+  const CONFIG = {
+    // Número de WhatsApp con código de país, SIN "+", espacios ni guiones.
+    // Colombia = 57. Ejemplo: 57 300 123 4567  ->  '573001234567'
+    whatsapp: '573001234567',
+
+    // Contraseña por defecto del Modo Editor (cámbiala por la tuya).
+    // ⚠️ Es solo una barrera para evitar ediciones casuales; NO es seguridad real,
+    //    porque vive en el código del navegador. No publiques datos sensibles aquí.
+    editorPassword: 'alejandro2025',
+
+    // Plantilla del mensaje de WhatsApp. {plan}, {precio} y {periodo} se reemplazan solos.
+    whatsappTemplate: '¡Hola Alejandro! 👋 Vi tu portafolio y quiero contratar el plan *{plan}* — {precio} {periodo}. ¿Cómo continuamos?',
+
+    // Foto de perfil por defecto (si la dejas vacía se muestra un monograma "AG").
+    // Puedes poner una ruta ('img/perfil.jpg') o una URL, o subirla desde el Modo Editor.
+    profilePhotoFallbackMonogram: true,
+
+    storageKey: 'ag_portfolio_data',
+  };
+
+  /* ============================================================
+     Estado: se lee del <script id="site-data"> y, si has editado,
+     se sobreescribe con lo guardado en LocalStorage (solo en tu navegador).
+     ============================================================ */
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  function defaultData() { return JSON.parse($('#site-data').textContent); }
+  function loadData() {
+    const base = defaultData();
+    try {
+      const saved = localStorage.getItem(CONFIG.storageKey);
+      if (saved) return Object.assign(base, JSON.parse(saved));
+    } catch (e) { /* sin localStorage */ }
+    return base;
+  }
+  function saveData() {
+    try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(DATA)); } catch (e) {}
+  }
+
+  let DATA = loadData();
+  let editorOn = false;
+  let selectedPackageId = null;
+  let currentProjectId = null;
+
+  // helpers para rutas tipo "profile.tagline"
+  const getPath = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
+  const setPath = (obj, path, val) => {
+    const keys = path.split('.'); const last = keys.pop();
+    const t = keys.reduce((o, k) => (o[k] = o[k] || {}), obj); t[last] = val;
+  };
+
+  // Monograma SVG cuando no hay foto
+  const MONOGRAM = "data:image/svg+xml," + encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'>
+       <rect width='400' height='500' fill='#221d16'/>
+       <text x='200' y='280' font-family='Clash Display, Arial' font-size='150' font-weight='700' text-anchor='middle' fill='#e8b964'>AG</text>
+       <text x='200' y='340' font-family='Arial' font-size='20' letter-spacing='4' text-anchor='middle' fill='#7a7166'>SUBE TU FOTO</text>
+     </svg>`);
+
+  /* ===================== RENDER ===================== */
+  function render() {
+    renderProfile();
+    renderGallery();
+    renderPackages();
+    renderSummary();
+    bindEditableText();
+  }
+
+  function renderProfile() {
+    const p = DATA.profile;
+    // textos con data-edit se llenan en bindEditableText(); aquí solo lo que no es data-edit
+    $('#profilePhoto').src = p.photo || (CONFIG.profilePhotoFallbackMonogram ? MONOGRAM : '');
+    // stats
+    $('#statsRow').innerHTML = (p.stats || []).map(s => `
+      <div>
+        <p class="font-display font-bold text-2xl sm:text-3xl text-gold mono-num">${esc(s.num)}</p>
+        <p class="text-xs text-faint mt-1 leading-tight">${esc(s.label)}</p>
+      </div>`).join('');
+    // competencias
+    $('#compList').innerHTML = (p.competencies || []).map((c, i) => `
+      <li class="flex gap-3 items-start group/comp">
+        <svg class="flex-none mt-1.5 text-gold" width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="text-muted leading-relaxed flex-1" data-edit="profile.competencies.${i}">${esc(c)}</span>
+        <button class="ebtn danger editor-only !p-1.5 !min-h-0" data-action="del-comp" data-index="${i}" aria-label="Eliminar">✕</button>
+      </li>`).join('');
+  }
+
+  function renderGallery(filter = currentFilter()) {
+    const grid = $('#gallery');
+    grid.innerHTML = DATA.projects.map(pr => `
+      <article class="work reveal" tabindex="0" role="button" data-id="${pr.id}" data-cat="${esc(pr.category)}" aria-label="${esc(pr.title)}">
+        <img src="${esc(coverOf(pr))}" alt="${esc(pr.title)}" loading="lazy" />
+        <div class="view-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M17 7H8m9 0v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="work-overlay">
+          <span class="cat">${esc(pr.category)}</span>
+          <span class="ttl">${esc(pr.title)}</span>
+        </div>
+        <div class="editor-only absolute top-2 left-2 flex gap-1.5">
+          <button class="ebtn !py-1 !px-2 !min-h-0 !text-xs" data-action="project-cover" data-id="${pr.id}">Portada</button>
+        </div>
+      </article>`).join('');
+    applyFilter(filter, false);
+    observeReveals();
+  }
+
+  function renderPackages() {
+    $('#packages').innerHTML = DATA.packages.map(pk => `
+      <div class="pkg ${pk.featured ? 'md:-translate-y-2' : ''}" data-id="${pk.id}">
+        ${pk.featured ? '<span class="ribbon">Más popular</span>' : ''}
+        <div>
+          <h3 class="font-display text-xl" data-edit="pkg.${pk.id}.name">${esc(pk.name)}</h3>
+          <p class="text-faint text-sm mt-1" data-edit="pkg.${pk.id}.summary">${esc(pk.summary)}</p>
+        </div>
+        <div class="flex items-end gap-1.5">
+          <span class="price text-gold mono-num" data-edit="pkg.${pk.id}.price">${esc(pk.price)}</span>
+          <span class="text-faint text-sm mb-1.5" data-edit="pkg.${pk.id}.period">${esc(pk.period)}</span>
+        </div>
+        <hr class="hairline" />
+        <ul class="space-y-2.5 flex-1">
+          ${pk.features.map((f, i) => `
+            <li class="feat">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="flex-1" data-edit="pkg.${pk.id}.features.${i}">${esc(f)}</span>
+              <button class="ebtn danger editor-only !p-1 !min-h-0 !text-xs" data-action="del-feature" data-id="${pk.id}" data-index="${i}">✕</button>
+            </li>`).join('')}
+        </ul>
+        <button class="ebtn editor-only" data-action="add-feature" data-id="${pk.id}">+ Característica</button>
+        <button class="btn ${selectedPackageId === pk.id ? 'btn-gold' : 'btn-solid'} w-full justify-center pkg-select" data-id="${pk.id}">
+          ${selectedPackageId === pk.id ? '✓ Seleccionado' : 'Seleccionar plan'}
+        </button>
+      </div>`).join('');
+    // re-marcar seleccionado
+    if (selectedPackageId) {
+      const el = $(`.pkg[data-id="${selectedPackageId}"]`);
+      if (el) el.classList.add('is-selected');
+    }
+  }
+
+  function renderSummary() {
+    const body = $('#summaryBody');
+    const pk = DATA.packages.find(p => p.id === selectedPackageId);
+    if (!pk) {
+      body.innerHTML = `
+        <div class="flex items-start gap-4 py-4">
+          <span class="grid place-items-center w-11 h-11 rounded-full bg-surface-2 border border-border text-faint flex-none">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 11l3 3 8-8M21 12a9 9 0 1 1-6.2-8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <p class="font-display text-lg text-ink">Aún no has elegido un plan</p>
+            <p class="text-muted text-sm mt-1">Selecciona un paquete en la sección de <a href="#tarifas" class="text-gold underline-offset-2 hover:underline">Tarifas</a> y aquí verás el resumen listo para contratar.</p>
+          </div>
+        </div>`;
+      return;
+    }
+    body.innerHTML = `
+      <div class="flex items-baseline justify-between gap-4 flex-wrap">
+        <h3 class="font-display text-2xl sm:text-3xl text-ink">${esc(pk.name)}</h3>
+        <p class="font-display text-2xl text-gold mono-num">${esc(pk.price)} <span class="text-faint text-sm font-sans">${esc(pk.period)}</span></p>
+      </div>
+      <p class="text-muted text-sm mt-2">${esc(pk.summary)}</p>
+      <hr class="hairline my-5" />
+      <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-2.5">
+        ${pk.features.map(f => `
+          <li class="feat text-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>${esc(f)}</span>
+          </li>`).join('')}
+      </ul>`;
+  }
+
+  /* ===================== TEXTO EDITABLE ===================== */
+  // Rellena cualquier elemento [data-edit="ruta"] con su valor de DATA.
+  function bindEditableText() {
+    $$('[data-edit]').forEach(el => {
+      const path = el.getAttribute('data-edit');
+      let val;
+      if (path.startsWith('pkg.')) {
+        // pkg.<id>.<campo...>  -> buscamos por id
+        const [, id, ...rest] = path.split('.');
+        const pk = DATA.packages.find(p => p.id === id);
+        val = rest.reduce((o, k) => (o == null ? o : o[k]), pk);
+      } else {
+        val = getPath(DATA, path);
+      }
+      if (val != null && el.textContent !== String(val)) el.textContent = val;
+    });
+  }
+
+  function commitEditable(el) {
+    const path = el.getAttribute('data-edit');
+    const val = el.textContent.trim();
+    if (path.startsWith('pkg.')) {
+      const [, id, ...rest] = path.split('.');
+      const pk = DATA.packages.find(p => p.id === id);
+      if (pk) { const last = rest.pop(); rest.reduce((o, k) => o[k], pk)[last] = val; }
+    } else {
+      setPath(DATA, path, val);
+    }
+    saveData();
+    if (path.startsWith('pkg.') && selectedPackageId) renderSummary();
+  }
+
+  /* ===================== FILTRADO ===================== */
+  function currentFilter() {
+    const active = $('#filters .chip[aria-pressed="true"]');
+    return active ? active.dataset.filter : 'all';
+  }
+  function applyFilter(filter, animate = true) {
+    const items = $$('#gallery .work');
+    let visible = 0, idx = 0;
+    items.forEach(it => {
+      const match = filter === 'all' || it.dataset.cat === filter;
+      if (match) {
+        visible++;
+        it.classList.remove('is-gone');
+        if (animate) {
+          it.classList.add('is-hiding');
+          const delay = (idx++) * 40;
+          requestAnimationFrame(() => setTimeout(() => it.classList.remove('is-hiding'), delay));
+        }
+      } else {
+        if (animate) {
+          it.classList.add('is-hiding');
+          setTimeout(() => it.classList.add('is-gone'), 200);
+        } else {
+          it.classList.add('is-gone');
+        }
+      }
+    });
+    $('#galleryEmpty').classList.toggle('hidden', visible > 0);
+  }
+
+  /* ===================== MODAL ===================== */
+  function openProject(id) {
+    const pr = DATA.projects.find(p => p.id === id);
+    if (!pr) return;
+    currentProjectId = id;
+    $('#modalCat').textContent = pr.category;
+    $('#modalTitle').textContent = pr.title;
+    $('#modalDesc').textContent = pr.description;
+    renderModalImages(pr);
+    // campos editables del modal
+    $('#modalCat').setAttribute('data-edit', `proj.${id}.category`);
+    $('#modalTitle').setAttribute('data-edit', `proj.${id}.title`);
+    $('#modalDesc').setAttribute('data-edit', `proj.${id}.description`);
+    syncEditableState();
+    const m = $('#modal'); m.showModal();
+  }
+  function renderModalImages(pr) {
+    const imgs = (pr.images && pr.images.length) ? pr.images : [pr.cover];
+    $('#modalHero').src = imgs[0]; $('#modalHero').alt = pr.title;
+    $('#modalThumbs').innerHTML = imgs.map((src, i) => `
+      <div class="relative">
+        <img src="${esc(src)}" class="${i === 0 ? 'active' : ''}" data-i="${i}" alt="${esc(pr.title)} ${i+1}" />
+        <button class="ebtn danger editor-only !p-1 !min-h-0 !text-xs absolute top-1 right-1" data-action="del-image" data-index="${i}">✕</button>
+      </div>`).join('');
+  }
+  function closeModal() { const m = $('#modal'); m.classList.add('closing'); m.close(); }
+
+  /* ===================== PROJ edit por ruta proj.<id>.<campo> ===================== */
+  function commitProjField(path, val) {
+    const [, id, field] = path.split('.');
+    const pr = DATA.projects.find(p => p.id === id);
+    if (!pr) return;
+    pr[field] = val;
+    saveData();
+    renderGallery(); // refresca título/categoría en el grid
+  }
+
+  /* ===================== WHATSAPP ===================== */
+  function handleWhatsApp() {
+    const pk = DATA.packages.find(p => p.id === selectedPackageId);
+    if (!pk) {
+      showToast('Primero selecciona un plan en “Tarifas” para continuar. 👆');
+      document.getElementById('tarifas').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    const msg = CONFIG.whatsappTemplate
+      .replace('{plan}', pk.name)
+      .replace('{precio}', pk.price)
+      .replace('{periodo}', pk.period || '');
+    const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank', 'noopener');
+  }
+
+  /* ===================== TOAST ===================== */
+  let toastTimer;
+  function showToast(msg) {
+    $('#toastMsg').textContent = msg;
+    const t = $('#toast'); t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 4200);
+  }
+
+  /* ===================== MODO EDITOR ===================== */
+  function openPwd() {
+    $('#pwdError').textContent = '';
+    $('#pwdInput').value = '';
+    $('#pwdDialog').showModal();
+    setTimeout(() => $('#pwdInput').focus(), 50);
+  }
+  function tryPassword() {
+    const val = $('#pwdInput').value;
+    if (val === CONFIG.editorPassword) {
+      $('#pwdDialog').close();
+      enableEditor(true);
+    } else {
+      $('#pwdError').textContent = 'Contraseña incorrecta.';
+      $('#pwdForm').classList.remove('shake'); void $('#pwdForm').offsetWidth;
+      $('#pwdForm').classList.add('shake');
+    }
+  }
+  function enableEditor(on) {
+    editorOn = on;
+    document.body.classList.toggle('editor-active', on);
+    syncEditableState();
+    if (on) showToast('Modo Editor activado. Haz clic en cualquier texto o imagen para editar.');
+  }
+  // activa/desactiva contenteditable según el estado
+  function syncEditableState() {
+    $$('[data-edit]').forEach(el => {
+      if (editorOn) el.setAttribute('contenteditable', 'true');
+      else el.removeAttribute('contenteditable');
+    });
+  }
+
+  /* ----- subir imágenes ----- */
+  let fileTarget = null; // {type, ...}
+  function pickImage(target) { fileTarget = target; $('#fileInput').click(); }
+  function onFileChosen(e) {
+    const file = e.target.files[0]; e.target.value = '';
+    if (!file || !fileTarget) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = reader.result;
+      const t = fileTarget;
+      if (t.type === 'profile') { DATA.profile.photo = dataUrl; renderProfile(); }
+      else if (t.type === 'cover') {
+        const pr = DATA.projects.find(p => p.id === t.id);
+        if (pr) { pr.cover = dataUrl; renderGallery(); }
+      } else if (t.type === 'modal-add') {
+        const pr = DATA.projects.find(p => p.id === currentProjectId);
+        if (pr) { pr.images = pr.images || []; pr.images.push(dataUrl); renderModalImages(pr); syncEditableState(); }
+      } else if (t.type === 'modal-replace') {
+        const pr = DATA.projects.find(p => p.id === currentProjectId);
+        if (pr) { pr.images[t.index] = dataUrl; if (t.index === 0) pr.cover = dataUrl; renderModalImages(pr); }
+      }
+      saveData(); bindEditableText();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ----- exportar HTML actualizado ----- */
+  function exportHTML() {
+    // Aseguramos que DATA esté al día y lo incrustamos en el <script id="site-data">.
+    const clone = document.documentElement.cloneNode(true);
+    const dataScript = clone.querySelector('#site-data');
+    dataScript.textContent = '\n' + JSON.stringify(DATA, null, 2) + '\n  ';
+    // limpiamos artefactos del editor
+    clone.classList.remove('editor-active');
+    clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    // quitamos los nodos generados dinámicamente (se regeneran al cargar desde el JSON)
+    ['#gallery', '#packages', '#statsRow', '#compList', '#summaryBody'].forEach(sel => {
+      const n = clone.querySelector(sel); if (n) n.innerHTML = '';
+    });
+    const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'index.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('¡Listo! Se descargó index.html con tus cambios. Súbelo a tu servidor.');
+  }
+
+  function resetData() {
+    if (!confirm('¿Restablecer todo el contenido a los valores originales? Se perderán tus cambios guardados en este navegador.')) return;
+    try { localStorage.removeItem(CONFIG.storageKey); } catch (e) {}
+    DATA = defaultData();
+    selectedPackageId = null;
+    render(); syncEditableState();
+    showToast('Contenido restablecido.');
+  }
+
+  /* ===================== PROYECTOS: añadir / eliminar ===================== */
+  function addProject() {
+    const id = 'p' + Date.now();
+    DATA.projects.push({
+      id, title: 'Nuevo proyecto', category: currentFilter() === 'all' ? 'Diseño' : currentFilter(),
+      cover: 'https://picsum.photos/seed/' + id + '/1000/1250',
+      description: 'Describe aquí tu proyecto. Haz clic para editar este texto.',
+      images: ['https://picsum.photos/seed/' + id + '/1600/900']
+    });
+    saveData(); renderGallery(); bindEditableText();
+    showToast('Proyecto añadido. Ábrelo para editar su descripción y fotos.');
+  }
+  function deleteProject() {
+    if (!currentProjectId) return;
+    if (!confirm('¿Eliminar este proyecto?')) return;
+    DATA.projects = DATA.projects.filter(p => p.id !== currentProjectId);
+    saveData(); closeModal(); renderGallery(); bindEditableText();
+  }
+
+  /* ===================== UTILES ===================== */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  function coverOf(pr) { return pr.cover || (pr.images && pr.images[0]) || MONOGRAM; }
+
+  /* ===================== REVEAL ON SCROLL ===================== */
+  let io;
+  function observeReveals() {
+    if (!('IntersectionObserver' in window)) { $$('.reveal').forEach(el => el.classList.add('is-in')); return; }
+    io = io || new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    $$('.reveal:not(.is-in)').forEach(el => io.observe(el));
+    // a prueba de fallos: si algo no se observa (tab oculto / headless), mostrar tras 1.2s
+    setTimeout(() => $$('.reveal:not(.is-in)').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight) el.classList.add('is-in');
+    }), 1200);
+  }
+
+  /* ===================== EVENTOS ===================== */
+  function bindEvents() {
+    // Nav: fondo al hacer scroll
+    const nav = $('#nav');
+    const onScroll = () => {
+      if (window.scrollY > 20) { nav.style.background = 'oklch(0.12 0.006 70 / 0.85)'; nav.style.backdropFilter = 'blur(12px)'; }
+      else { nav.style.background = 'transparent'; nav.style.backdropFilter = 'none'; }
+    };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Filtros
+    $('#filters').addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip'); if (!chip) return;
+      $$('#filters .chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+      chip.setAttribute('aria-pressed', 'true');
+      applyFilter(chip.dataset.filter, true);
+    });
+
+    // Galería: abrir proyecto (no en editor al pulsar botones internos)
+    $('#gallery').addEventListener('click', (e) => {
+      const coverBtn = e.target.closest('[data-action="project-cover"]');
+      if (coverBtn) { e.stopPropagation(); pickImage({ type: 'cover', id: coverBtn.dataset.id }); return; }
+      const card = e.target.closest('.work'); if (card) openProject(card.dataset.id);
+    });
+    $('#gallery').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { const card = e.target.closest('.work'); if (card) { e.preventDefault(); openProject(card.dataset.id); } }
+    });
+
+    // Paquetes: seleccionar
+    $('#packages').addEventListener('click', (e) => {
+      const sel = e.target.closest('.pkg-select');
+      if (sel) {
+        selectedPackageId = sel.dataset.id;
+        $$('.pkg').forEach(p => p.classList.toggle('is-selected', p.dataset.id === selectedPackageId));
+        renderPackages(); renderSummary();
+        showToast('Plan seleccionado. Baja al resumen para contratar. ✓');
+        return;
+      }
+      // acciones de editor dentro de paquetes
+      const af = e.target.closest('[data-action="add-feature"]');
+      if (af) { const pk = DATA.packages.find(p => p.id === af.dataset.id); pk.features.push('Nueva característica'); saveData(); renderPackages(); syncEditableState(); return; }
+      const df = e.target.closest('[data-action="del-feature"]');
+      if (df) { const pk = DATA.packages.find(p => p.id === df.dataset.id); pk.features.splice(+df.dataset.index, 1); saveData(); renderPackages(); renderSummary(); syncEditableState(); return; }
+    });
+
+    // WhatsApp
+    $('#whatsappBtn').addEventListener('click', handleWhatsApp);
+
+    // Modal
+    $('#modalClose').addEventListener('click', closeModal);
+    $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
+    $('#modal').addEventListener('cancel', (e) => { e.preventDefault(); closeModal(); });
+    $('#modalThumbs').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-action="del-image"]');
+      if (del) {
+        const pr = DATA.projects.find(p => p.id === currentProjectId);
+        pr.images.splice(+del.dataset.index, 1); if (!pr.images.length) pr.images = [pr.cover];
+        saveData(); renderModalImages(pr); return;
+      }
+      const img = e.target.closest('img[data-i]');
+      if (!img) return;
+      if (editorOn) { pickImage({ type: 'modal-replace', index: +img.dataset.i }); return; }
+      $('#modalHero').src = img.src;
+      $$('#modalThumbs img').forEach(t => t.classList.remove('active')); img.classList.add('active');
+    });
+
+    // Acciones varias (delegación global para botones del editor)
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('[data-action]'); if (!a) return;
+      const act = a.dataset.action;
+      if (act === 'export') exportHTML();
+      else if (act === 'exit-editor') enableEditor(false);
+      else if (act === 'reset') resetData();
+      else if (act === 'upload-profile') pickImage({ type: 'profile' });
+      else if (act === 'add-project') addProject();
+      else if (act === 'delete-project') deleteProject();
+      else if (act === 'modal-add-image') pickImage({ type: 'modal-add' });
+      else if (act === 'add-comp') { DATA.profile.competencies.push('Nueva competencia'); saveData(); renderProfile(); syncEditableState(); }
+      else if (act === 'del-comp') { DATA.profile.competencies.splice(+a.dataset.index, 1); saveData(); renderProfile(); syncEditableState(); }
+    });
+
+    // Foto de perfil clic directo (en editor)
+    $('[data-img="profile.photo"]').addEventListener('click', () => { if (editorOn) pickImage({ type: 'profile' }); });
+
+    // input de archivos
+    $('#fileInput').addEventListener('change', onFileChosen);
+
+    // Texto editable: guardar al perder foco / al escribir
+    document.addEventListener('focusout', (e) => {
+      const el = e.target.closest('[data-edit]'); if (!el || !editorOn) return;
+      const path = el.getAttribute('data-edit');
+      if (path.startsWith('proj.')) commitProjField(path, el.textContent.trim());
+      else commitEditable(el);
+    });
+    // evitar saltos de línea con Enter en campos de una línea
+    document.addEventListener('keydown', (e) => {
+      if (e.target.matches && e.target.matches('[data-edit]') && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.target.blur(); }
+    });
+
+    // Disparadores del Modo Editor
+    $('#editorTrigger').addEventListener('click', openPwd);
+    $('#pwdForm').addEventListener('submit', (e) => { e.preventDefault(); tryPassword(); });
+    $('#pwdCancel').addEventListener('click', () => $('#pwdDialog').close());
+    // Atajo de teclado: Ctrl/Cmd + Shift + E
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'E' || e.key === 'e')) {
+        e.preventDefault();
+        if (editorOn) enableEditor(false); else openPwd();
+      }
+      if (e.key === 'Escape' && editorOn && !$('#modal').open && !$('#pwdDialog').open) { /* dejar abierto el editor */ }
+    });
+  }
+
+  /* ===================== INIT ===================== */
+  $('#year').textContent = new Date().getFullYear();
+  render();
+  bindEvents();
+  observeReveals();
+  // entrada del hero (no depende de scroll)
+  requestAnimationFrame(() => $$('#inicio .reveal').forEach(el => el.classList.add('is-in')));
+  </script>
+</body>
+</html>
